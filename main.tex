@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\setlength{\textwidth}{157mm}
+\setlength{\textheight}{238mm}
+\setlength{\oddsidemargin}{0mm}
+\setlength{\topmargin}{-11mm}
+\setlength{\headheight}{8mm}
+\setlength{\headsep}{5mm}
+\setlength{\footskip}{11mm}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\pagestyle{myheadings}
+\markright{\small A. Sadahiro\quad Sparse threshold covers and reconfiguration}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Reconfiguring sparse threshold covers\\[3pt]
+of partial observations\par}
+\vspace{10pt}
+{\large Atsuo Sadahiro}\\[2pt]
+{\small ORCID 0009-0007-0245-0426}
+\end{center}
+\begin{abstract}
+What is the smallest simultaneous edit budget that connects all optimal classifiers while preserving every prescribed label? For a finite example the answer is four. Each edited weight changes by one and each row threshold may also change by at most one. The data specify a partial monotone classification problem on 18 features. Its minimum cover by nonnegative threshold rules has six rows, even with real weights. For six integer rows the least possible maximum threshold is 20. At this bound, with weights in $\{0,\ldots,15\}$, the minimum total support is 63. We enumerate all 321,024 optimal representations up to row order. Unit changes at fixed thresholds give 92 components. Allowing a simultaneous unit threshold adjustment leaves 46. We prove a support reduction for partial labels, give a product criterion for connectivity with one coupled constraint, and supply finite certificates for the optimization and enumeration.
+\end{abstract}
+\section{The question}
+A measurement at a known position can be missing. When it is present, it can rule out some rival explanations. Suppose a classifier must tell whether all rivals have been eliminated. Several additive tests can implement the same decision, and even their sparsest implementations may differ. Can one pass between these implementations through equally sparse, correct classifiers?
+
+Consider an observed set $X$ of position--value pairs. A rival record $r$ survives when $X\subseteq r$. Once every rival has been eliminated, more observations cannot reverse the decision. Only subsets of actual target records need labels. For instance, two different values at one position cannot be observed together. Imposing labels on such inputs can change the optimization problem.
+
+Our example comes from a finite window-observation table. We take the table as data. The results require no assumption that any record extends to an infinite sequence. The compressed instance in Section 3 is sufficient to pose the problem independently of its origin.
+
+\paragraph{Perspective.}
+Boros, Ibaraki and Makino study extensions of binary data with missing bits \cite{bim}. Here missing fields contribute no features. We classify the observation itself and impose no completion rule on unobserved values. On a full Boolean cube, minimizing a union of weighted games is the codimension problem \cite{km}. Extremal points have also been studied for specifying a single positive threshold function \cite{lozin}. We allow arbitrary behaviour outside a prescribed domain. We use the incompatibility method of \cite{kn} with the roles of the two labels interchanged. Our cost counts positive entries across rows, distinct from componentwise minimization for a single game \cite{fk}. Trade robustness provides the background for our counting test \cite{tz}. The local moves follow the reconfiguration framework surveyed in \cite{nish}. Our contribution is an exact example linking these questions, with reductions that separate the general arguments from the finite computations.
+\newpage
+\section{From sparse covers to assignments}
+Let $E$ be a finite set of features. Let $\cP,\cN\subseteq 2^E$ specify positive and negative examples. Their upward and downward closures, respectively, must be disjoint. No other labels are required. A row $(w,t)$ accepts $X$ if
+\[
+ w(X)=\sum_{i\in X}w_i\ge t,\qquad w_i\ge0,\quad t>0.
+\]
+A cover accepts if any row accepts. Monotonicity reduces correctness to accepting every $p\in\cP$ and rejecting every $n\in\cN$. We use the condition
+\begin{equation}
+ \forall p\in\cP,\ i\in p\quad \exists n\in\cN\quad p\setminus\{i\}\subseteq n.\tag{1}
+\end{equation}
+It holds for minimal positive observations on a downward closed domain with all its maximal negative examples retained. It can also be tested directly after feature projection.
+
+\begin{lemma}[Support reduction]
+Assume (1). Allow a fixed number $m$ of rows, with independent restrictions on each row that permit setting any weights to zero. Call an assignment of positives to rows feasible if each row can accept its assigned family $G_j$ and reject all negatives. The minimum number of positive entries in a correct cover is
+\[
+  \min_{\text{feasible assignments}}\ \sum_{j=1}^m
+  \left|\bigcup_{p\in G_j} p\right|.
+\]
+For every optimal cover, every choice of one accepting row per positive recovers its exact supports by these unions.
+\end{lemma}
+\begin{proof}
+If row $j$ accepts $p$ and $w_{ji}=0$ for some $i\in p$, then it accepts $p\setminus\{i\}$ and hence the negative in (1). Thus the displayed unions are mandatory. Conversely, set all entries outside the unions to zero. Assigned scores stay unchanged and negative scores can only decrease. Any strict decrease in support would contradict optimality.
+\end{proof}
+
+For fixed row restrictions let a family be forbidden if one row cannot accept all its members while rejecting every negative. A feasible assignment is exactly a colouring with no monochromatic forbidden family when the restrictions are common to all rows. A subcollection of forbidden families suffices to prove a lower bound by ruling out all colourings below the proposed cost.
+
+\begin{lemma}[Counting obstruction]
+Suppose $p_1,\ldots,p_h$ and $n_1,\ldots,n_h$ have the indicated positive and negative labels, allowing repetitions. If
+$\sum_i\ind_{p_i}\le\sum_i\ind_{n_i}$ coordinatewise, the positives form a forbidden family for every nonnegative row. Conversely, for a nonempty family $G$ and nonempty $\cN$, failure of real one-row separation implies such a certificate using positives from $G$.
+\end{lemma}
+\begin{proof}
+Taking the scalar product with $w$ would give $ht\le\sum_i w(p_i)\le\sum_i w(n_i)<ht$.
+
+For the converse, let $D$ be the convex hull of the vectors $\ind_p-\ind_n$ for $p\in G$ and $n\in\cN$. If $D$ misses the closed nonpositive orthant, strict separation gives $w\ge0$ with $\min_{d\in D}w\cdot d>0$. A threshold strictly between the two score ranges works. Otherwise the intersection admits rational convex coefficients, since its defining feasibility system has integer data. Clearing denominators gives the claimed lists. This argument concerns unrestricted real rows. Bounded integer rows require a separate test.
+\end{proof}
+\newpage
+\section{An explicit eighteen-feature instance}
+There are 57 target records and 93 rivals, each with eight fields. Taking all subsets of field positions gives 14,592 labelled observations with repetitions. Direct comparison with the rivals yields 10,309 positives and 4,283 negatives, or 4,072 distinct partial observations in total. The 75 minimal positives use 18 features. Removing other features preserves every positive score on these minimal examples and cannot increase negative scores. Projecting the 103 maximal negatives onto these features and retaining the maximal projections gives 66 sets. The audit checks (1) and both labels after projection.
+
+In the accompanying data, the target fields are the first eight columns of the target file and the rivals are the eight-tuples in the rival column. A negative label means agreement with at least one rival on all observed positions.
+
+The following data also define the reduced instance without any auxiliary files. A set $X$ is encoded by $\sum_{i\in X}2^i$, starting at bit 0. The features in bit order are
+\[
+\begin{array}{rrrrrr}
+(1,42)&(1,44)&(1,46)&(1,48)&(2,46)&(3,24)\\
+(4,22)&(4,28)&(5,2)&(5,8)&(6,-8)&(6,2)\\
+(6,12)&(7,-18)&(7,-8)&(8,-28)&(8,-18)&(8,12).
+\end{array}
+\]
+\noindent\textbf{Positive masks $p_0,\ldots,p_{74}$} in row-major order.
+{\small
+\begin{verbatim}
+   257    258     36    260   1056   8224   8256   8320   1280
+  8448  16640  33024  65792   4608   8704  66048   9216  17408
+ 10240  18432  40960     81   1041   2065  32785     97   2081
+ 32801  65569  16449     50     82    530   1042   2066  32786
+    98    162    546  16418  16450     84    148    532   1044
+  2068   8212  32788   1048   8216  32792  16424  32808  65576
+ 16456  32816  65584  16480  32864  65632  65696  81952 147488
+147473   4242  65682  73746 147474 147476  81988 147524  65624
+ 65688  67608 147480
+\end{verbatim}
+}
+\noindent\textbf{Negative masks} in increasing order.
+{\small
+\begin{verbatim}
+   146    642    644    696   4280  12306  16433  16452  33857
+ 33858  33860  33864  33872  34850  34881  34882  34884  34888
+ 34896  66625  66626  66628  66632  66640  67618  67649  67650
+ 67652  67656  67664  69650  69652  69656  69666  69762  69764
+ 69768  69776  73745  77826  77828  77832  77840  81937  81938
+ 81940  81944  82000 131090 131092 131121 132161 132162 132164
+132168 132176 133154 133185 133186 133188 133496 147457 147458
+147460 147464 147536
+\end{verbatim}
+}
+\noindent\textbf{A six-row cover.} Each line lists 18 coefficients followed by the threshold. This example uses 63 positive entries. For example, $p_{40}$ has features $1,6,14$ and scores $2+4+13=19$ in row 1.
+{\small
+\begin{verbatim}
+ 0  2  1  2  0  5  4  0  0  4  0  6  0 15 13  4  1  1   19
+ 5  2  7  0  0 14  4  4  0  0  6  1  0  0  0  2  2  0   20
+12 13 12  0  6  1  2  0  8  6  2  2  0  0  0  2  0  0   20
+ 5  5  4  4  2  0  3  2  0 11  0  0 11  0 12  0  0  2   20
+ 0  0  0  3  3  4  1  0  7  7  0  1  0  0  0 14 13  0   20
+ 0  2  4  3  4  0  0 12 12  0 13  0  0 13  8  0  2  0   20
+\end{verbatim}
+}
+\noindent All six rows reject every negative. Testing the 75 positive masks verifies the upper bound directly. We next prove that fewer rows cannot work.
+\newpage
+\section{Optimality certificates}
+\begin{theorem}
+The minimum number of nonnegative real rows is six. For six rows with nonnegative integer weights and positive integer thresholds, the smallest maximum threshold is 20. Subject to this bound, the minimum support cost is 63, attained with weights at most 15. Exactly two support tuples attain this cost up to row order.
+\end{theorem}
+\begin{proof}
+We first give a small check for the real lower bound. Restrict attention to the following 17 positive indices, grouped here for later use:
+\[
+ (4,6,13,39,61),\quad(2,3,26),\quad(23,30,48),\quad
+ (29,49,63),\quad(53,56,73).
+\]
+Join two indices if some pair of negative masks, with repetition, dominates their indicator sum. For positive masks $u,v$ and negative masks $x,y$ the test is simply
+\[
+ (u\cup v)\subseteq(x\cup y),\qquad (u\cap v)\subseteq(x\cap y).
+\]
+There are 71 edges. Indices $6,26,30,63,73$ form a clique. Give them colours 1 through 5 in that order. To check uniqueness, take the first uncoloured index in numerical order, try each colour absent from its neighbours, and sum the counts returned, with value one at a complete colouring. The count is one, and the colour classes are the five groups above. But $p_6,p_{13},p_{39}$ are jointly forbidden by Lemma 2 using negative masks $12306,16452,696$. Thus even the surviving colouring fails.
+
+For the integer claims we give the finite verification in detail. Write $T$ for the threshold ceiling. Every feature occurs in a negative, so every weight is at most $T-1$. For one proposed colour class introduce $b=T-t\in[0,T-1]$. Its assigned masks require sums including $b$ at least $T$, and all negatives require sums including $b$ at most $T-1$. Start with the above integer bounds. In a lower constraint tighten each lower bound to at least $T$ minus the sum of the other upper bounds. In an upper constraint tighten each upper bound to at most $T-1$ minus the sum of the other lower bounds. Reject impossible sums. Iterate to stability, then split an unfixed variable of an unsatisfied lower constraint over every remaining integer. If the lower endpoints satisfy all constraints, accept. Each split fixes a variable and none of the tightenings removes a solution.
+
+Apply this test to the families in the next table. Each listed family fails. Use them as forbidden sets together with the 863 pair obstructions on all 75 positives. As above, fix five colours. Branch on an unassigned positive with fewest remaining colours, breaking ties by decreasing pair-conflict degree and then increasing index. Remove a colour precisely when assigning it would complete a forbidden set. In the second run also drop any branch whose current union cost exceeds 63.
+\newpage
+\noindent\textit{Proof of Theorem 3, continued.}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$T$ & Cost ceiling & Forbidden sets supplied & Search nodes & Supports left\\
+\midrule
+19 & none & 858 & 16,236 & 0\\
+20 & 63 & 1,618 & 35,531 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second run leaves only the following ordered support masks. The order is fixed by the five clique vertices, with the unused sixth colour last.
+\[
+\begin{array}{c|rrrrrr}
+ A&256622&101607&36727&152287&101240&91550\\
+ B&256618&101607&36727&217823&101240&91550
+\end{array}
+\]
+The masks give the unions in Lemma 1. Both cost 63. Lemma 1 makes this a lower bound even though the supplied obstructions need not be exhaustive. Section 3 realizes $A$. For $B$, set bit 2 of row 1 to zero and replace row 4 by
+\[
+ (6,6,5,5,2,0,4,2,0,10,0,0,10,0,10,0,1,3),\qquad t=20.
+\]
+Checking the masks verifies the second witness. The result follows.
+\end{proof}
+
+\section{Counting representations without counting assignments}
+From now on impose the four-bit bound $0\le w_i\le15$. Keep six rows, total cost 63 and $1\le t\le20$. Multiple rows can accept the same positive. Counting assignments directly would therefore introduce multiplicities.
+
+For each positive, start with all rows whose support contains it. When a positive has only one possible row, require that row to accept it. Delete a candidate row for another positive if it cannot also accept that positive together with its current requirements. For this test use the preceding integer procedure, now with bounds $[1,15]$ on the support and zero elsewhere. Iterate until stable. Each deletion is necessary for every completion. The positives with more than one surviving row have indices $40,44,70$ for $A$ and $40,44$ for $B$.
+
+Enumerate each row's possibilities under its forced requirements and all negatives. Loop over $t=1,\ldots,20$ and continue branching until all support entries are fixed, even when the lower endpoint already works. The row counts are
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\ \hline
+ A&40&8&2&42&3&4\\
+ B&40&8&2&1&3&4 .
+\end{array}
+\]
+Testing the remaining positives shows that only $p_{40}$ can be missed. In $A$, exactly 16 candidates of row 1 and 40 of row 4 accept it. In $B$ the single row 4 candidate accepts it. No other row can do so. Every local candidate extends to a cover.
+\newpage
+\noindent The counts of complete covers are consequently
+\[
+ \#A=(40\cdot42-24\cdot2)\cdot192=313344,\qquad
+ \#B=40\cdot192=7680,
+\]
+where $192=8\cdot2\cdot3\cdot4$. Testing the five clique positives on every candidate shows that each is accepted only by its designated row. Thus the normalization by row order is unique. Each local weight vector determines its threshold among the enumerated candidates. Across both supports, 37 nonzero entries have invariant positions and values.
+
+\section{A criterion for reconfiguration}
+We work on the normalized representatives, so a change of row order is not a move. Two covers are adjacent under $K_k$ if at most $k$ coefficient positions change, each by one in absolute value, and every threshold changes by at most one. All endpoints must be admissible covers. Threshold changes do not count against $k$. A simultaneous update has no intermediate states. A transfer between two positions costs two edits. We also consider a fixed-threshold variant of $K_1$.
+
+\begin{proposition}[Connected fibres]
+Let $Y$ be a graph and let $X_y$ be a nonempty set of states over each $y\in Y$. On their disjoint union suppose that (i) each fibre induces a connected graph, (ii) an edge projects to endpoints in the same component of $Y$, and (iii) for each edge of $Y$ at least one edge joins its fibres. Then projection induces a bijection of connected components. The component above $C$ has size $\sum_{y\in C}|X_y|$.
+\end{proposition}
+\begin{proof}
+Condition (ii) prevents a path from crossing components of $Y$. Lift any path in $Y$ using (iii), joining the successive lifts inside their common fibre by (i). The same argument joins arbitrary prescribed endpoints over the path. Counting the disjoint fibres gives the size.
+\end{proof}
+
+Take the base to be the Cartesian product of the candidate graphs for rows 2 through 6. In a row graph an edge is a permitted change confined to that row. Row 4 also encodes the layout. Denote its $B$ candidate by $b_4$. Erasing its unit weight at bit 16 gives an $A$ candidate $a_4$. The 40 candidates of row 1 correspond in pairs across layouts by adding one unit at bit 2 when passing from $B$ to $A$. These facts follow by comparing the lists of vectors. The threshold of row 1 is always 19. The fixed-threshold variant has budget one and hence no layout edge.
+
+In the fourth factor, join $b_4$ only to $a_4$ when $k\ge2$, and to no vertex when $k=1$. A change of layout costs at least two edits. For any simultaneous change of layout, after accounting for the two edits the remaining change in row 4 connects $a_4$ to the other $A$ endpoint by an allowed local move or leaves it unchanged. Hence projection cannot leave a component of the base, even if several rows are changed together.
+\newpage
+\section{The four-edit threshold}
+The fibre consists of the row 1 choices. Its 40 candidates are connected under unit edits with threshold fixed at 19. So are the 16 candidates accepting $p_{40}$. One direct check uses the three variable weights at bits $1,9,15$. Their triples are exactly
+\[
+ \{(1,4),(1,5),(1,6),(2,4),(2,5)\}\times\{4,\ldots,11\},
+\]
+where the first pair records bits $1,15$ and the final coordinate records bit 9. Acceptance of $p_{40}$ requires the first entry to be 2. These connected sets give the full and restricted fibres. Choose an accepting row 1 throughout a base path, using the corresponding candidate across a layout change. This lifts every base edge. Proposition 4 applies.
+
+\begin{theorem}
+The 321,024 normalized covers have 92 components under fixed-threshold unit edits. Under $K_1,K_2,K_3,K_4$ the counts are respectively $46,12,4,1$. In particular, the least simultaneous edit budget for connectivity is four.
+\end{theorem}
+\begin{proof}
+For each pair in a local list compare the absolute differences coordinate by coordinate. Require maximum weight difference at most one and sum of weight differences at most $k$. Test the threshold separately. Count components by marking all vertices reachable from each unmarked vertex. Including the layout edge specified above gives
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Moves & Row 2 & Row 3 & Row 4 & Row 5 & Row 6 & Product\\
+\midrule
+Fixed, one edit & 2&1&23&1&2&92\\
+$K_1$ &1&1&23&1&2&46\\
+$K_2$ &1&1&6&1&2&12\\
+$K_3$ &1&1&2&1&2&4\\
+$K_4$ &1&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cartesian products multiply component counts. Two cuts explain the last transition. The first four weights of row 4 are either $(5,5,4,4)$ or strictly larger in all four positions. Both cases occur. For row 6 the unique candidate of threshold 19 has weight distances $4,4,5$ in the sum norm from the other candidates. Neither cut can be crossed in three edits. In four edits one may change the first four weights of row 4 from $(5,5,4,4)$ to $(6,6,5,5)$ while raising its threshold from 17 to 18 with the remaining weights in bit order equal to $(2,0,3,1,0,9,0,0,9,0,9,0,0,2)$. In a separate move one may raise bits $7,8,10,13$ of row 6 by one and its threshold from 19 to 20. The factor counts certify connectivity after both cuts are crossed.
+\end{proof}
+Weighting the four $K_3$ components by their fibre sizes gives 42,240, 126,720, 38,016 and 114,048 vertices. A transfer of one unit between layouts alone cannot remove either of the two cuts.
+\newpage
+\section{Reproduction and limits}
+The four-edit threshold concerns this finite domain and these budgets. Its extension to other datasets and the shortest paths in this example remain open.
+
+\paragraph{Data and computation.}
+The instance is printed in Section 3. A direct implementation can replace the forbidden-set files by testing the current colour class for feasibility whenever an index is added. The recursion below is implemented separately in \texttt{extra/direct.py} and \texttt{extra/direct.cpp}. Start with the five mutually incompatible positives in separate rows, leaving the sixth empty.
+\begin{quote}\small
+If the sum of the current support sizes exceeds the budget, return.
+If all positives have been assigned, record the support tuple and return.
+Choose an unassigned positive $p$. For each row $j$, test feasibility of its assigned family enlarged by $p$. For each successful test, recurse with $p$ assigned to $j$ and the other assignments unchanged.
+\end{quote}
+An infeasible class stays infeasible as it grows. The direct search fixes each threshold in turn. Threshold 1 is impossible for a nonempty class because each feature occurs in a negative. The search leaves no assignment at ceiling 19. At ceiling 20 and cost at most 63 it leaves eight assignments for $A$ and four for $B$. Enumerating four-bit rows separately for these assignments and deduplicating the resulting matrices reproduces the counts in Section 5.
+
+Running \texttt{python audit.py} with Python 3.10 or later and a C++17 compiler named \texttt{g++} checks the observation table, the two boundaries, the trade witnesses, the integer obstructions, the support assignments, the local vector lists and the component counts. Files with suffix \texttt{groups.csv} give forbidden families by zero-based positive index. The verifier rechecks their infeasibility with integer arithmetic. It also checks all 1,396,956 unordered pairs of admissible joint states of rows 1 and 4 against the component decomposition. Run \texttt{python extra/direct.py} to repeat the search and component calculation from the two mask lists alone. Neither check requires an optimization solver.
+
+\paragraph{AI assistance.}
+Generative AI was used extensively in developing the arguments, writing the verification programs, performing the computations and drafting the manuscript. The finite checks are reproducible. They do not constitute independent peer review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{bim} E. Boros, T. Ibaraki and K. Makino. Logical analysis of binary data with missing bits. \emph{Artificial Intelligence} 107 (1999), 219--263.
+\bibitem{fk} J. Freixas and S. Kurz. On minimum integer representations of weighted games. arXiv:1103.0868.
+\bibitem{km} S. Kurz, X. Molinero, M. Olsen and M. Serna. Dimension and codimension of simple games. arXiv:1602.04328.
+\bibitem{kn} S. Kurz and S. Napel. Dimension of the Lisbon voting rules in the EU Council: a challenge and new world record. arXiv:1503.02859.
+\bibitem{lozin} V. Lozin, I. Razgon, V. Zamaraev, E. Zamaraeva and N. Yu. Zolotykh. Specifying a positive threshold function via extremal points. \emph{Proceedings of Machine Learning Research} 76 (2017), 208--222.
+\bibitem{nish} N. Nishimura. Introduction to reconfiguration. \emph{Algorithms} 11 (2018), article 52. doi:10.3390/a11040052.
+\bibitem{tz} A. D. Taylor and W. S. Zwicker. \emph{Simple Games: Desirability Relations, Trading, Pseudoweightings}. Princeton University Press, 1999.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the verification package."
+type: software
+title: "Reconfiguring sparse threshold covers of partial observations — verification software and data"
+authors:
+  - family-names: Sadahiro
+    given-names: Atsuo
+    orcid: "https://orcid.org/0009-0007-0245-0426"
+version: "1.0.0-rc.2"
+keywords:
+  - combinatorial reconfiguration
+  - threshold covers
+  - partial observations
+  - computer-assisted proof

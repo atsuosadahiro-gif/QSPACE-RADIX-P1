@@ -1,0 +1,11 @@
+T=19 visits=22370 leaves=0
+T=20 visits=47723 leaves=12
+256618 101607 36727 217823 101240 91550  assignments=4
+256622 101607 36727 152287 101240 91550  assignments=8
+A=313344 B=7680 total=321024
+mode 0 components 92 min 384 max 21600
+mode 1 components 46 min 1536 max 28800
+mode 2 components 12 min 1920 max 126720
+mode 3 components 4 min 38016 max 126720
+mode 4 components 1 min 321024 max 321024
+DIRECT CHECK PASSED
