@@ -1,6 +1,6 @@
 # Reconfiguring sparse threshold covers of partial observations
 
-Atsuo Sadahiro • QSPACE-RADIX P1 • RC2
+Atsuo Sadahiro • QSPACE-RADIX P1 • v1.0.0 • 2026-12-30
 
 ## Reproduce the paper
 
@@ -23,7 +23,7 @@ The mathematical problem is defined by boundary.csv and Section 3 of main.tex. B
 
 These are finite data and computational checks. They do not test realizability by infinite records or establish an asymptotic result.
 
-## Second computation for RC2
+## Second computation
 
 Run the following command from the same directory to recompute the principal integer and graph results from the two lists of masks in the paper.
 
@@ -31,4 +31,6 @@ Run the following command from the same directory to recompute the principal int
 
 This C++17 search fixes the threshold first and visits feasible six-colour assignments without reading the supplied forbidden subsets, candidate lists or computed graph components. The two searches use an integer ceiling of 19 without a support restriction and a ceiling of 20 with a support budget of 63. The five anchors come from the real lower-bound argument. For each surviving assignment, the program enumerates four-bit rows and removes duplicate matrices. Python computes components using disjoint sets over the resulting row catalogues, including the joint first and fourth rows. The modes 0 to 4 are fixed-threshold unit edits and K1 to K4. See extra/expected.txt for the output. Search node counts depend on the implementation. All solution counts refer to normalized row order.
 
-This package is a pre-release candidate (1.0.0-rc.2). It has no assigned DOI or release date. Distribution terms are pending author confirmation. No third-party endorsement or external review is implied.
+## Citation and licensing
+
+See [CITATION.cff](CITATION.cff) for the software citation. The Python and C++ source files are available under the MIT License. The article, documentation and data are licensed under CC BY 4.0. See [LICENSE.md](LICENSE.md) for details.

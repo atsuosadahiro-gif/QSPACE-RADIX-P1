@@ -6,7 +6,9 @@ authors:
   - family-names: Sadahiro
     given-names: Atsuo
     orcid: "https://orcid.org/0009-0007-0245-0426"
-version: "1.0.0-rc.2"
+version: "1.0.0"
+date-released: 2026-12-30
+repository-code: "https://github.com/atsuosadahiro-gif/QSPACE-RADIX-P1"
 keywords:
   - combinatorial reconfiguration
   - threshold covers

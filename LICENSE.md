@@ -2,8 +2,6 @@
 
 Copyright (c) 2026 Atsuo Sadahiro
 
-The following allocation supersedes the pending-terms note in the archived RC2 README. The files of that candidate are retained byte for byte for reproducibility.
-
 ## Article, documentation and data
 
 The article (main.tex and main.pdf), documentation, tables and other data are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
